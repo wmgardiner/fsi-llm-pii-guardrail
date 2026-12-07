@@ -61,3 +61,11 @@ class GuardrailEngine:
                 + redacted[d.span_end :]
             )
         return redacted
+
+
+def summarize_outcomes(outcomes: Iterable[GuardrailOutcome]) -> Dict[str, int]:
+    """Aggregate ALLOW/REDACT/BLOCK counts for telemetry dashboards."""
+    counts = {"ALLOW": 0, "REDACT": 0, "BLOCK": 0}
+    for o in outcomes:
+        counts[o.action] = counts.get(o.action, 0) + 1
+    return counts
