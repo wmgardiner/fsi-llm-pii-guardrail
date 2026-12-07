@@ -38,5 +38,11 @@ class TestGuardrailEngine(unittest.TestCase):
         self.assertEqual(outcome.action, "ALLOW")
 
 
+    def test_au_tfn_is_redacted(self) -> None:
+        outcome = self.engine.evaluate("Customer TFN is 123 456 789 on file.")
+        self.assertEqual(outcome.action, "REDACT")
+        self.assertIn("[REDACTED:AU_TFN]", outcome.sanitized_text)
+
+
 if __name__ == "__main__":
     unittest.main()
