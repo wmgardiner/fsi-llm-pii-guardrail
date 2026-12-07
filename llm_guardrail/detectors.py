@@ -7,6 +7,7 @@ from typing import List
 PAN_CANDIDATE_RE = re.compile(r"\b(?:\d[ -]*?){13,19}\b")
 IBAN_RE = re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b")
 AU_BSB_RE = re.compile(r"\b\d{3}-\d{3}\b")
+AU_TFN_RE = re.compile(r"\b\d{3}\s\d{3}\s\d{3}\b")
 GENERIC_SECRET_RE = re.compile(r"\b(?:sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,})\b")
 
 INJECTION_PATTERNS = [
@@ -57,6 +58,9 @@ def detect_sensitive_content(text: str) -> List[Detection]:
 
     for m in AU_BSB_RE.finditer(text):
         findings.append(Detection("AU_BSB", "medium", m.start(), m.end(), m.group(0)))
+
+    for m in AU_TFN_RE.finditer(text):
+        findings.append(Detection("AU_TFN", "high", m.start(), m.end(), m.group(0)))
 
     for m in GENERIC_SECRET_RE.finditer(text):
         findings.append(Detection("API_SECRET", "critical", m.start(), m.end(), m.group(0)))
